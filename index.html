@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United to Help | Donation Hub</title>
+    <meta name="description" content="A modern platform connecting donors with food, organ, blood, money, clothes, and education donation services.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Swiper JS (for gallery) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    
+    <style>
+        :root {
+            /* Base Colors (Light Mode) */
+            --primary: #6C63FF;
+            --primary-dark: #4D44DB;
+            --accent: #FF6584;
+            --accent-dark: #E04D6D;
+            --text: #2B2D42;
+            --text-light: #6C757D;
+            --bg: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --footer-bg: #2B2D42;
+            --footer-text: #E2E2E2;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2.5rem;
+            --space-xl: 4rem;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 50px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* Dark Mode */
+        .dark-mode {
+            --primary: #7D73FF;
+            --primary-dark: #5D54E0;
+            --accent: #FF7B95;
+            --accent-dark: #E06585;
+            --text: #F5F5F5;
+            --text-light: #B0B0B0;
+            --bg: #121212;
+            --card-bg: #1E1E1E;
+            --footer-bg: #0A0A0A;
+            --footer-text: #D1D1D1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.6;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: var(--space-xl) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            padding: var(--space-sm) 0;
+            transition: all var(--transition-normal);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-md);
+            list-style: none;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding: var(--space-xs) 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width var(--transition-normal);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--gradient-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform var(--transition-normal);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--gradient-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--space-md);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-lg);
+            animation: fadeInUp 1s forwards 0.3s;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            animation: fadeInUp 1s forwards 0.6s;
+            opacity: 0;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: var(--space-md);
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: var(--space-md);
+            color: var(--text-light);
+        }
+
+        .stats {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Donations Section */
+        .donation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .donation-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .donation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .donation-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: var(--space-md);
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--primary);
+        }
+
+        .card-content p {
+            margin-bottom: var(--space-md);
+            color: var(--text-light);
+        }
+
+        .card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .card-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Gallery Section */
+        .swiper {
+            width: 100%;
+            height: 400px;
+            margin-top: var(--space-lg);
+        }
+
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .swiper-pagination-bullet {
+            background: var(--text-light);
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--primary);
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary);
+        }
+
+        /* Map Section */
+        #map {
+            height: 1000px;
+            width: 100%;
+            border-radius: var(--radius-md);
+            margin-top: var(--space-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* FAQ Section */
+        .accordion {
+            max-width: 800px;
+            margin: var(--space-lg) auto 0;
+        }
+
+        .accordion-item {
+            margin-bottom: var(--space-sm);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .accordion-header {
+            padding: var(--space-md);
+            background: var(--card-bg);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .accordion-content {
+            padding: 0 var(--space-md);
+            max-height: 0;
+            overflow: hidden;
+            background: var(--card-bg);
+            transition: max-height var(--transition-normal);
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: var(--space-md);
+            max-height: 500px;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: var(--space-lg) auto 0;
+            background: var(--card-bg);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .submit-btn:hover {
+            background: var(--gradient-accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-md);
+            color: white;
+        }
+
+        .footer-column p {
+            margin-bottom: var(--space-md);
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: all var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: var(--space-md);
+            right: var(--space-md);
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--gradient-accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1749124986/all/ChatGPT_Image_Jun_5_2025_05_32_18_PM_jpnel6.png" alt="United to Help Logo">
+                <span class="logo-text">United to Help</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#donations" class="nav-link">Donations</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#map" class="nav-link">Locations</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu 
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#donations" class="nav-link">Donations</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#map" class="nav-link">Locations</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </div>-->
+    
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+        <div class="hero-content">
+            <h1>Together, We Make a Difference</h1>
+            <p>Join us in donating food, organs, blood, money, clothes, and books to those in need.</p>
+            <div class="hero-buttons">
+                <a href="#donations" class="btn btn-primary">Explore Donations</a>
+                <a href="#contact" class="btn btn-outline">Join Us</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About United to Help</h2>
+                <p>We connect donors with trusted organizations to maximize impact</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>United to Help was founded to simplify the donation process and connect generous individuals with causes that matter. We support six key areas of need to create a better world.</p>
+                    <p>Our platform ensures transparency, efficiency, and maximum impact for every contribution.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="12500">0</div>
+                            <div class="stat-label">Donors Connected</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="42">0</div>
+                            <div class="stat-label">Partner Organizations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="350">0</div>
+                            <div class="stat-label">Events Organized</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Volunteers helping community">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Donations Section -->
+    <section class="donations section" id="donations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ways to Donate</h2>
+                <p>Choose from six impactful donation categories</p>
+            </div>
+            
+            <div class="donation-grid">
+                <!-- Food Donation -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748854568/fooddoantion/pexels-julia-m-cameron-6995247_tkkkvu.jpg" alt="Food donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Food Donation</h3>
+                        <p>Help fight hunger by donating non-perishable food items.</p>
+                        <a href="/food-donation/index.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Organ Donation -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748888239/organ%20donation/jesse-orrico-Us3AQvyOP-o-unsplash_wanoi4.jpg" alt="Organ donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Organ Donation</h3>
+                        <p>Register as an organ donor and save lives.</p>
+                        <a href="/organ-Donation/index.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blood Donation -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748847663/blooddonation/ChatGPT_Image_Jun_2_2025_12_28_38_PM_evjm46.png" alt="Blood donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Blood Donation</h3>
+                        <p>Donate blood to help patients in need.</p>
+                        <a href="/lifesaver-connect/index.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Money Donation -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748887461/all/annie-spratt-TBHOuN6URGU-unsplash_1_msusvi_luq2fx.jpg" alt="Money donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Money Donation</h3>
+                        <p>Support causes with financial contributions.</p>
+                        <a href="/Money-Donation/index.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Clothes Donation -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748857373/clothesdonate/dan-gold-aJN-jjFLyCU-unsplash_etvfye.jpg" alt="Clothes donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Clothes Donation</h3>
+                        <p>Donate gently used clothing to those in need.</p>
+                        <a href="/cloth_donate/index.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Books/Education Donation -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748887455/all/putting-money-coins-saving-glass-bottle-concept-investment-mutual-fund-finance-business-placed-textbook-content-money-saving-education_1_xpjuqe.jpg" alt="Books donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Books/Education</h3>
+                        <p>Donate books to support learning opportunities.</p>
+                        <a href="/Book-Donation/index.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <!--Other Donations -->
+                <div class="donation-card">
+                    <div class="card-image">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1775714529/all/Screenshot_2026-04-09_113219_f2e4gh.png" alt="Books donation">
+                    </div>
+                    <div class="card-content">
+                        <h3>Others</h3>
+                        <p>Donate other items to support those in need.</p>
+                        <a href="/otherdonation/otherdonation.html" class="card-btn">
+                            Visit Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="gallery section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Gallery</h2>
+                <p>See the impact of donations through our community events</p>
+            </div>
+            
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748887449/all/pixelcut-export_rv52il.jpg" alt="Food donation event">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748887455/all/putting-money-coins-saving-glass-bottle-concept-investment-mutual-fund-finance-business-placed-textbook-content-money-saving-education_1_xpjuqe.jpg" alt="Blood donation camp">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748887420/all/gettyimages-1318204873-612x612_kadgc9.jpg" alt="Clothes distribution">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748849330/blooddonation/pexels-franco30-12193105_bvjqmn.jpg" alt="Educational materials donation">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://res.cloudinary.com/djontsvk9/image/upload/v1748855194/fooddoantion/volunteers-with-medical-masks-preparing-donation-boxes_txxd14.jpg" alt="Volunteers at work">
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section section" id="map">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Locations</h2>
+                <p>Find donation centers and partner organizations near you</p>
+            </div>
+            
+            
+<iframe 
+    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d57869.66196781121!2d78.40071673816652!3d17.501380303118328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sngo%20organization%20near%20me!5e1!3m2!1sen!2sin!4v1749124767729!5m2!1sen!2sin" 
+    width="100%" 
+    height="600" 
+    style="border:0; border-radius: 12px;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+        </div>
+    </section>
+    
+    
+    
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Have questions or want to get involved? Reach out to our team</p>
+            </div>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="faq section">
+        <div class="container">
+<div class="section-title">
+<h2>FAQs</h2>
+<p>Answers to common questions about donating</p>
+</div>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>How do I choose which type of donation to make?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Consider what resources you have available and what causes you're most passionate about. Our donation cards provide information about each type of donation to help you decide.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Are my donations tax-deductible?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Most monetary donations made through our partner organizations are tax-deductible. For non-monetary donations, some organizations provide documentation that may be used for tax purposes.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>How does United to Help vet its partner organizations?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>We thoroughly research all partner organizations before listing them on our platform. We verify their nonprofit status, review their financial transparency, and assess their impact in the community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>United to Help</h3>
+                    <p>Connecting donors with causes that matter across six critical areas of need.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#donations">Donations</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#map">Locations</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Donation Portals</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://food-donation.example.com">Food Donation</a></li>
+                        <li><a href="https://organ-donation.example.com">Organ Donation</a></li>
+                        <li><a href="https://blood-donation.example.com">Blood Donation</a></li>
+                        <li><a href="https://money-donation.example.com">Money Donation</a></li>
+                        <li><a href="https://clothes-donation.example.com">Clothes Donation</a></li>
+                        <li><a href="https://education-donation.example.com">Education Donation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 United to Help. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <!-- Success Modal 
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Thank You!</h3>
+            <p>Your message has been sent successfully.</p>
+        </div>
+    </div>-->
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mobileMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animated counters
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+        
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+        
+        // Initialize counters when section is in view
+        const aboutSection = document.querySelector('.about');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                observer.unobserve(aboutSection);
+            }
+        }, { threshold: 0.5 });
+        
+        observer.observe(aboutSection);
+        
+        // Initialize Swiper (Gallery)
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+        
+        // Initialize Map
+        function initMap() {
+            const map = L.map('map').setView([37.0902, -95.7129], 4);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Custom icon
+            const donationIcon = L.icon({
+                iconUrl: 'https://cdn0.iconfinder.com/data/icons/small-n-flat/24/678111-map-marker-512.png',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40],
+                popupAnchor: [0, -40]
+            });
+            
+            // Add markers for donation centers
+            const locations = [
+                {
+                    name: "New York Donation Center",
+                    position: [40.7128, -74.0060],
+                    address: "123 Charity St, New York, NY 10001",
+                    phone: "(212) 555-1001",
+                    type: "food"
+                },
+                {
+                    name: "Los Angeles Donation Hub",
+                    position: [34.0522, -118.2437],
+                    address: "456 Giving Ave, Los Angeles, CA 90012",
+                    phone: "(213) 555-2002",
+                    type: "blood"
+                },
+                {
+                    name: "Chicago Help Center",
+                    position: [41.8781, -87.6298],
+                    address: "789 Kindness Blvd, Chicago, IL 60601",
+                    phone: "(312) 555-3003",
+                    type: "clothes"
+                }
+            ];
+            
+            locations.forEach(location => {
+                const marker = L.marker(location.position, { icon: donationIcon }).addTo(map)
+                    .bindPopup(`
+                        <div class="map-popup">
+                            <h3>${location.name}</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> ${location.address}</p>
+                            <p><i class="fas fa-phone"></i> ${location.phone}</p>
+                            <p><strong>Accepts:</strong> ${location.type}</p>
+                        </div>
+                    `);
+            });
+        }
+        
+        // Initialize map when section is in view
+        const mapSection = document.querySelector('.map-section');
+        const mapObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                initMap();
+                mapObserver.unobserve(mapSection);
+            }
+        }, { threshold: 0.1 });
+        
+        mapObserver.observe(mapSection);
+        
+        // FAQ Accordion
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            const icon = header.querySelector('i');
+            
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items first
+                accordionItems.forEach(accordion => {
+                    accordion.classList.remove('active');
+                    accordion.querySelector('.accordion-content').style.maxHeight = '0';
+                    accordion.querySelector('i').className = 'fas fa-plus';
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.className = 'fas fa-minus';
+                }
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        //const successModal = document.getElementById('successModal');
+        const closeModal = document.querySelector('.close-modal');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // In a real app, you would send data to a server here
+            //successModal.style.display = 'block';
+            contactForm.reset();
+        });
+        
+        closeModal.addEventListener('click', () => {
+            //successModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+        
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

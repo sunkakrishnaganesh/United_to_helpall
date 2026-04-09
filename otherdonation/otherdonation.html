@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Other Donations | United to Help</title>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================================ */
+    :root {
+      --clr-bg:        #f4f0ec;
+      --clr-surface:   #fffdf9;
+      --clr-glass:     rgba(255,253,249,0.65);
+      --clr-border:    rgba(180,160,130,0.25);
+      --clr-text:      #1a1208;
+      --clr-muted:     #7a6a55;
+      --clr-primary:   #c7522a;
+      --clr-secondary: #e8a020;
+      --clr-accent:    #3d7a4f;
+      --clr-danger:    #b93232;
+      --clr-toast-ok:  #2e7d52;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.07);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+      --radius:    18px;
+      --radius-sm: 10px;
+      --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --clr-bg:       #0f0d0a;
+      --clr-surface:  #1c1812;
+      --clr-glass:    rgba(28,24,18,0.72);
+      --clr-border:   rgba(200,170,110,0.18);
+      --clr-text:     #f0e8d8;
+      --clr-muted:    #9a8a72;
+      --clr-primary:  #e8713a;
+      --clr-secondary:#f0b832;
+      --clr-accent:   #4ea165;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    /* ---- Background texture ---- */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 20%, rgba(199,82,42,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 85% 75%, rgba(232,160,32,0.09) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 50% 50%, rgba(61,122,79,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .visually-hidden { position: absolute; width:1px; height:1px; clip:rect(0,0,0,0); overflow:hidden; }
+
+    /* ============================================================
+       STICKY NAVBAR
+    ============================================================ */
+    #navbar {
+      position: sticky; top: 0; z-index: 500;
+      background: var(--clr-glass);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-sm);
+      transition: background var(--transition);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.35rem; font-weight: 800;
+      color: var(--clr-primary);
+      text-decoration: none;
+    }
+
+    .nav-brand .heart-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 14px; color: #fff;
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100%{ transform: scale(1); }
+      14%     { transform: scale(1.18); }
+      28%     { transform: scale(1); }
+      42%     { transform: scale(1.12); }
+      56%     { transform: scale(1); }
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    /* Dark-mode toggle */
+    #darkToggle {
+      width: 44px; height: 26px;
+      background: var(--clr-border);
+      border: none; border-radius: 999px; cursor: pointer;
+      position: relative; transition: background var(--transition);
+      outline: none;
+    }
+    #darkToggle::after {
+      content: '';
+      position: absolute; top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      background: var(--clr-surface);
+      border-radius: 50%;
+      transition: transform var(--transition), background var(--transition);
+    }
+    [data-theme="dark"] #darkToggle { background: var(--clr-primary); }
+    [data-theme="dark"] #darkToggle::after { transform: translateX(18px); }
+
+    .dark-label {
+      font-size: 0.82rem; color: var(--clr-muted);
+      user-select: none; cursor: pointer;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--clr-primary);
+      background: rgba(199,82,42,0.10);
+      border: 1px solid rgba(199,82,42,0.22);
+      border-radius: 999px; padding: 5px 16px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.15;
+      margin-bottom: 18px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--clr-primary) 0%, var(--clr-secondary) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 560px; margin: 0 auto 36px;
+      color: var(--clr-muted); font-size: 1.05rem;
+      animation: fadeUp 0.6s 0.18s ease both;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+      margin-top: 48px;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+      color: var(--clr-primary);
+    }
+    .stat-lbl { font-size: 0.78rem; color: var(--clr-muted); text-transform: uppercase; letter-spacing: 0.09em; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(22px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       FILTER BAR
+    ============================================================ */
+    #filterBar {
+      padding: 0 0 20px;
+      animation: fadeUp 0.5s 0.35s ease both;
+    }
+
+    .filter-inner {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: 7px 18px;
+      border: 1px solid var(--clr-border);
+      border-radius: 999px;
+      background: var(--clr-glass);
+      backdrop-filter: blur(8px);
+      color: var(--clr-muted);
+      font-family: var(--font-body); font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--clr-primary);
+      color: #fff; border-color: var(--clr-primary);
+    }
+
+    /* ============================================================
+       DONATION GRID
+    ============================================================ */
+    #donationGrid {
+      padding: 10px 0 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    /* ---- Donation Card ---- */
+    .donation-card {
+      background: var(--clr-glass);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), opacity 0.4s;
+      animation: cardIn 0.55s ease both;
+    }
+
+    @keyframes cardIn {
+      from { opacity:0; transform: translateY(30px) scale(0.97); }
+      to   { opacity:1; transform: translateY(0)    scale(1); }
+    }
+
+    .donation-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .donation-card.hidden {
+      opacity: 0; pointer-events: none;
+      position: absolute; visibility: hidden;
+    }
+
+    .card-icon-wrap {
+      height: 170px;
+      display: grid; place-items: center;
+      position: relative; overflow: hidden;
+    }
+
+    .card-icon-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.18;
+      transition: opacity var(--transition);
+    }
+    .donation-card:hover .card-icon-wrap::before { opacity: 0.28; }
+
+    .card-emoji {
+      font-size: 4.5rem;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.18));
+      position: relative; z-index: 1;
+      transition: transform var(--transition);
+    }
+    .donation-card:hover .card-emoji { transform: scale(1.15) rotate(-4deg); }
+
+    /* Per-card gradients via data-color attribute */
+    .donation-card[data-color="orange"]  .card-icon-wrap::before { background: linear-gradient(135deg, #f97316, #fbbf24); }
+    .donation-card[data-color="teal"]    .card-icon-wrap::before { background: linear-gradient(135deg, #0d9488, #34d399); }
+    .donation-card[data-color="blue"]    .card-icon-wrap::before { background: linear-gradient(135deg, #3b82f6, #818cf8); }
+    .donation-card[data-color="rose"]    .card-icon-wrap::before { background: linear-gradient(135deg, #f43f5e, #fb923c); }
+    .donation-card[data-color="purple"]  .card-icon-wrap::before { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+    .donation-card[data-color="green"]   .card-icon-wrap::before { background: linear-gradient(135deg, #22c55e, #a3e635); }
+    .donation-card[data-color="amber"]   .card-icon-wrap::before { background: linear-gradient(135deg, #f59e0b, #fcd34d); }
+    .donation-card[data-color="indigo"]  .card-icon-wrap::before { background: linear-gradient(135deg, #6366f1, #38bdf8); }
+    .donation-card[data-color="red"]     .card-icon-wrap::before { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .donation-card[data-color="cyan"]    .card-icon-wrap::before { background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
+
+    .card-badge {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(4px);
+      color: #333; border-radius: 999px; padding: 3px 10px;
+    }
+
+    .card-body { padding: 22px 24px; flex: 1; display: flex; flex-direction: column; }
+
+    .card-title {
+      font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 8px; color: var(--clr-text);
+    }
+
+    .card-desc {
+      font-size: 0.87rem; color: var(--clr-muted);
+      flex: 1; margin-bottom: 20px; line-height: 1.6;
+    }
+
+    /* Impact pills */
+    .card-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+    }
+    .meta-pill {
+      font-size: 0.72rem; font-weight: 500;
+      border-radius: 999px; padding: 3px 10px;
+      background: rgba(199,82,42,0.09);
+      color: var(--clr-primary);
+      border: 1px solid rgba(199,82,42,0.20);
+    }
+
+    /* Donate Now button */
+    .donate-btn {
+      display: block; width: 100%;
+      padding: 12px;
+      font-family: var(--font-body); font-size: 0.92rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none; border-radius: var(--radius-sm); cursor: pointer;
+      background: linear-gradient(120deg, var(--clr-primary) 0%, var(--clr-secondary) 100%);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(199,82,42,0.30);
+      transition: all var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .donate-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+    .donate-btn:hover::after { transform: translateX(100%); }
+    .donate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(199,82,42,0.40);
+    }
+    .donate-btn:active { transform: scale(0.98); }
+
+    /* ============================================================
+       MODAL OVERLAY
+    ============================================================ */
+    #modalOverlay {
+      position: fixed; inset: 0; z-index: 900;
+      background: rgba(15,13,10,0.6);
+      backdrop-filter: blur(6px);
+      display: grid; place-items: center; padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    #modalOverlay.open { opacity: 1; pointer-events: all; }
+
+    .modal-box {
+      width: 100%; max-width: 700px; max-height: 90vh;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column;
+      transform: translateY(40px) scale(0.96);
+      transition: transform var(--transition);
+      overflow: hidden;
+    }
+    #modalOverlay.open .modal-box { transform: translateY(0) scale(1); }
+
+    .modal-header {
+      padding: 24px 28px 16px;
+      border-bottom: 1px solid var(--clr-border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+      color: var(--clr-text);
+    }
+
+    .modal-subtitle { font-size: 0.82rem; color: var(--clr-muted); margin-top: 2px; }
+
+    .modal-close {
+      width: 36px; height: 36px; border: none; cursor: pointer;
+      border-radius: 50%;
+      background: var(--clr-bg);
+      color: var(--clr-muted); font-size: 1.3rem; line-height: 1;
+      display: grid; place-items: center;
+      transition: all var(--transition);
+    }
+    .modal-close:hover { background: var(--clr-primary); color: #fff; }
+
+    .modal-body {
+      padding: 24px 28px 28px;
+      overflow-y: auto; flex: 1;
+    }
+
+    /* ============================================================
+       DONATION FORM
+    ============================================================ */
+    #donationForm { display: flex; flex-direction: column; gap: 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex; flex-direction: column; gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group.span-2 { grid-column: span 2; }
+
+    .form-group label {
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--clr-text); letter-spacing: 0.03em;
+    }
+
+    .form-group label .req { color: var(--clr-primary); margin-left: 2px; }
+
+    .form-control {
+      padding: 11px 14px;
+      font-family: var(--font-body); font-size: 0.9rem;
+      background: var(--clr-bg);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      color: var(--clr-text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none; width: 100%;
+    }
+    .form-control:focus {
+      border-color: var(--clr-primary);
+      box-shadow: 0 0 0 3px rgba(199,82,42,0.15);
+    }
+    .form-control.error { border-color: var(--clr-danger); }
+
+    textarea.form-control { resize: vertical; min-height: 88px; }
+
+    select.form-control { cursor: pointer; }
+
+    .field-error {
+      font-size: 0.75rem; color: var(--clr-danger);
+      display: none; margin-top: 2px;
+    }
+    .form-control.error + .field-error { display: block; }
+
+    /* File upload */
+    .file-drop {
+      border: 2px dashed var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+      text-align: center; cursor: pointer;
+      transition: all var(--transition); background: var(--clr-bg);
+      position: relative;
+    }
+    .file-drop:hover, .file-drop.dragover {
+      border-color: var(--clr-primary);
+      background: rgba(199,82,42,0.04);
+    }
+    .file-drop input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .file-drop-icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+    .file-drop-text { font-size: 0.83rem; color: var(--clr-muted); }
+    .file-drop-text span { color: var(--clr-primary); font-weight: 600; }
+
+    /* File preview strip */
+    #filePreview {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+    }
+    .preview-item {
+      position: relative; width: 72px; height: 72px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--clr-border);
+      background: var(--clr-bg);
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-item .remove-file {
+      position: absolute; top: 2px; right: 2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(0,0,0,0.6); color: #fff;
+      font-size: 11px; display: grid; place-items: center;
+      cursor: pointer; border: none;
+    }
+    .file-placeholder {
+      font-size: 1.8rem; display: grid; place-items: center;
+      height: 100%;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      margin-top: 4px;
+      width: 100%; padding: 14px;
+      font-family: var(--font-body); font-size: 0.97rem; font-weight: 700;
+      border: none; border-radius: var(--radius-sm); cursor: pointer;
+      background: linear-gradient(120deg, var(--clr-primary), var(--clr-secondary));
+      color: #fff; letter-spacing: 0.05em;
+      box-shadow: 0 6px 24px rgba(199,82,42,0.35);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all var(--transition); position: relative; overflow: hidden;
+    }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .submit-btn:not(:disabled):hover { box-shadow: 0 10px 32px rgba(199,82,42,0.45); transform: translateY(-2px); }
+
+    /* Spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner { display: block; }
+    .submit-btn.loading .btn-label { opacity: 0.6; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Hidden FormSubmit fields */
+    input[name="_captcha"],
+    input[name="_subject"],
+    input[name="_template"],
+    input[name="_next"] { display: none !important; }
+
+    /* ============================================================
+       THANK-YOU CARD (inside modal body)
+    ============================================================ */
+    #thankYouCard {
+      display: none; text-align: center; padding: 20px 10px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .ty-check {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-accent), #6ee7a0);
+      display: grid; place-items: center; margin: 0 auto 20px;
+      box-shadow: 0 8px 28px rgba(61,122,79,0.35);
+    }
+    .ty-check svg {
+      width: 40px; height: 40px;
+      stroke: #fff; fill: none;
+      stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck 0.5s 0.2s ease forwards;
+    }
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .ty-title {
+      font-family: var(--font-display); font-size: 1.7rem; font-weight: 800;
+      color: var(--clr-text); margin-bottom: 8px;
+    }
+
+    .ty-sub { color: var(--clr-muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+    .ty-summary {
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      text-align: left; margin-bottom: 24px;
+    }
+    .ty-summary h4 {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--clr-muted); margin-bottom: 12px;
+    }
+    .ty-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 6px 0; border-bottom: 1px solid var(--clr-border); gap: 12px;
+      font-size: 0.86rem;
+    }
+    .ty-row:last-child { border-bottom: none; }
+    .ty-key { color: var(--clr-muted); font-weight: 500; white-space: nowrap; }
+    .ty-val { font-weight: 600; color: var(--clr-text); text-align: right; word-break: break-word; }
+
+    .another-btn {
+      padding: 12px 28px;
+      font-family: var(--font-body); font-size: 0.92rem; font-weight: 600;
+      border: 2px solid var(--clr-primary); border-radius: var(--radius-sm);
+      background: transparent; color: var(--clr-primary);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .another-btn:hover { background: var(--clr-primary); color: #fff; }
+
+    /* ============================================================
+       TOAST NOTIFICATIONS
+    ============================================================ */
+    #toastContainer {
+      position: fixed; bottom: 90px; right: 24px; z-index: 9999;
+      display: flex; flex-direction: column; gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      min-width: 260px; max-width: 340px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.35s ease both;
+      pointer-events: all;
+    }
+    .toast.success { background: var(--clr-toast-ok); color: #fff; }
+    .toast.error   { background: var(--clr-danger);   color: #fff; }
+    .toast.info    { background: var(--clr-primary);  color: #fff; }
+    .toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .toast-body { flex: 1; }
+
+    @keyframes toastIn {
+      from { opacity:0; transform: translateX(30px); }
+      to   { opacity:1; transform: translateX(0); }
+    }
+    @keyframes toastOut {
+      from { opacity:1; transform: translateX(0); }
+      to   { opacity:0; transform: translateX(30px); }
+    }
+    .toast.hide { animation: toastOut 0.3s ease forwards; }
+
+    /* ============================================================
+       SCROLL-TO-TOP BUTTON
+    ============================================================ */
+    #scrollTop {
+      position: fixed; bottom: 28px; right: 24px; z-index: 800;
+      width: 46px; height: 46px;
+      border: none; border-radius: 50%; cursor: pointer;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+      color: #fff; font-size: 1.2rem;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(199,82,42,0.35);
+      opacity: 0; pointer-events: none;
+      transition: all var(--transition);
+      transform: scale(0.8);
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: all; transform: scale(1); }
+    #scrollTop:hover { transform: scale(1.08); }
+
+    /* ============================================================
+       SECTION: HOW IT WORKS
+    ============================================================ */
+    #howItWorks {
+      padding: 60px 0;
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      margin-bottom: 64px;
+    }
+
+    .section-eyebrow {
+      text-align: center; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--clr-primary); margin-bottom: 10px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font-display); font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800;
+      margin-bottom: 48px;
+    }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+
+    .step-card {
+      text-align: center; padding: 28px 20px;
+      background: var(--clr-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .step-num {
+      width: 50px; height: 50px;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+      border-radius: 50%; color: #fff;
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
+      display: grid; place-items: center; margin: 0 auto 16px;
+      box-shadow: 0 6px 18px rgba(199,82,42,0.3);
+    }
+
+    .step-title {
+      font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-desc { font-size: 0.83rem; color: var(--clr-muted); line-height: 1.65; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding: 36px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
+      color: var(--clr-primary); margin-bottom: 10px;
+    }
+
+    .footer-text { font-size: 0.82rem; color: var(--clr-muted); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.span-2 { grid-column: span 1; }
+      .modal-body { padding: 20px 18px 22px; }
+      .modal-header { padding: 18px 18px 14px; }
+      .stats-bar { gap: 24px; }
+    }
+
+    /* ============================================================
+       PROGRESS BAR (top of page loader)
+    ============================================================ */
+    #topProgress {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+      width: 0%; transition: width 0.4s ease;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       EMPTY STATE (when filter shows no results)
+    ============================================================ */
+    #emptyState {
+      display: none; text-align: center; padding: 60px 0; grid-column: 1/-1;
+    }
+    #emptyState .empty-icon { font-size: 4rem; margin-bottom: 14px; }
+    #emptyState p { color: var(--clr-muted); font-size: 0.95rem; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top loading bar -->
+  <div id="topProgress"></div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scroll-to-top -->
+  <button id="scrollTop" aria-label="Scroll to top">↑</button>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="heart-icon">❤</span>
+        United to Help
+      </a>
+
+      <div class="nav-actions">
+        <span class="dark-label" id="darkLabel">🌙</span>
+        <button id="darkToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-tag">✦ Make a Difference Today</div>
+      <h1 class="hero-title">
+        Give Beyond Money —<br />
+        <span>Donate What You Can</span>
+      </h1>
+      <p class="hero-sub">
+        Every item, skill, and hour you share creates ripples of change.
+        Browse our donation categories and submit your contribution in minutes.
+      </p>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-num" id="statDonations">0</div>
+          <div class="stat-lbl">Donations Made</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="statFamilies">0</div>
+          <div class="stat-lbl">Families Helped</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="statVolunteers">0</div>
+          <div class="stat-lbl">Volunteers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="statCategories">10</div>
+          <div class="stat-lbl">Categories</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FILTER BAR
+  ============================================================ -->
+  <div id="filterBar">
+    <div class="container filter-inner">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="goods">Goods</button>
+      <button class="filter-btn" data-filter="service">Service</button>
+      <button class="filter-btn" data-filter="emergency">Emergency</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DONATION GRID
+  ============================================================ -->
+  <section id="donationGrid">
+    <div class="container">
+      <div class="grid" id="cardsWrapper">
+
+        <!-- Card 1: Toys Donation -->
+        <div class="donation-card" data-color="orange" data-category="goods" style="animation-delay:0.05s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">🧸</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Toys Donation</h3>
+            <p class="card-desc">Bring smiles to children in need. Gently used or brand-new toys help kids grow, learn, and experience the joy of play.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Age 0–15</span>
+              <span class="meta-pill">Educational</span>
+              <span class="meta-pill">Recreational</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Toys Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Medicine Donation -->
+        <div class="donation-card" data-color="teal" data-category="goods" style="animation-delay:0.10s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">💊</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Medicine Donation</h3>
+            <p class="card-desc">Unexpired, sealed medicines can save lives. Help provide healthcare access to underserved communities who cannot afford it.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Unexpired only</span>
+              <span class="meta-pill">Sealed</span>
+              <span class="meta-pill">Healthcare</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Medicine Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Sanitary Products -->
+        <div class="donation-card" data-color="rose" data-category="goods" style="animation-delay:0.15s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">🧴</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Sanitary Products Donation</h3>
+            <p class="card-desc">Hygiene is a basic right. Soaps, shampoos, sanitary pads, toothbrushes, and hand sanitizers go a long way for vulnerable families.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Hygiene</span>
+              <span class="meta-pill">Period care</span>
+              <span class="meta-pill">Essentials</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Sanitary Products Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Stationery -->
+        <div class="donation-card" data-color="blue" data-category="goods" style="animation-delay:0.20s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">📚</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Stationery Donation</h3>
+            <p class="card-desc">Pencils, notebooks, rulers, and backpacks fuel a child's education. Help keep students equipped and inspired to learn every day.</p>
+            <div class="card-meta">
+              <span class="meta-pill">School supplies</span>
+              <span class="meta-pill">Books</span>
+              <span class="meta-pill">Education</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Stationery Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 5: Furniture -->
+        <div class="donation-card" data-color="amber" data-category="goods" style="animation-delay:0.25s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">🛋️</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Furniture Donation</h3>
+            <p class="card-desc">Tables, chairs, beds, and shelves transform empty houses into homes. Your gently-used furniture gives families comfort and dignity.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Home setup</span>
+              <span class="meta-pill">Gently used</span>
+              <span class="meta-pill">Large items</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Furniture Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 6: Electronics -->
+        <div class="donation-card" data-color="indigo" data-category="goods" style="animation-delay:0.30s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">💻</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Electronics Donation</h3>
+            <p class="card-desc">Working laptops, phones, tablets, and chargers bridge the digital divide. Empower students and professionals with technology access.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Working condition</span>
+              <span class="meta-pill">Digital access</span>
+              <span class="meta-pill">Education</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Electronics Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 7: Volunteer Time -->
+        <div class="donation-card" data-color="green" data-category="service" style="animation-delay:0.35s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Service</span>
+            <span class="card-emoji">🙌</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Volunteer Time</h3>
+            <p class="card-desc">Sometimes the most powerful gift is your presence. Commit hours to community drives, shelter support, and outreach programs near you.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Flexible hours</span>
+              <span class="meta-pill">Community</span>
+              <span class="meta-pill">Onsite / Remote</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Volunteer Time')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 8: Pet Supplies -->
+        <div class="donation-card" data-color="cyan" data-category="goods" style="animation-delay:0.40s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Goods</span>
+            <span class="card-emoji">🐾</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Pet Supplies Donation</h3>
+            <p class="card-desc">Shelters and rescue centres need food, bedding, leashes, and vet supplies. Your donation keeps animals healthy, safe, and ready for adoption.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Shelter animals</span>
+              <span class="meta-pill">Food & care</span>
+              <span class="meta-pill">Rescue</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Pet Supplies Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 9: Disaster Relief Kits -->
+        <div class="donation-card" data-color="red" data-category="emergency" style="animation-delay:0.45s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Emergency</span>
+            <span class="card-emoji">🆘</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Disaster Relief Kits</h3>
+            <p class="card-desc">Emergency blankets, water purifiers, first-aid kits, and dry food rations for families affected by floods, earthquakes, and other crises.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Urgent</span>
+              <span class="meta-pill">Survival</span>
+              <span class="meta-pill">First-aid</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Disaster Relief Kits')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Card 10: Skill-Based Donation -->
+        <div class="donation-card" data-color="purple" data-category="service" style="animation-delay:0.50s">
+          <div class="card-icon-wrap">
+            <span class="card-badge">Service</span>
+            <span class="card-emoji">🎓</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Skill-Based Donation</h3>
+            <p class="card-desc">Teach coding, cooking, crafts, languages, or finance. Share your expertise through workshops, mentoring, or online sessions that empower people.</p>
+            <div class="card-meta">
+              <span class="meta-pill">Teaching</span>
+              <span class="meta-pill">Mentoring</span>
+              <span class="meta-pill">Professional skills</span>
+            </div>
+            <button class="donate-btn" onclick="openModal('Skill-Based Donation')">Donate Now →</button>
+          </div>
+        </div>
+
+        <!-- Empty state (shown when filter finds nothing) -->
+        <div id="emptyState">
+          <div class="empty-icon">🔍</div>
+          <p>No donation types match this filter. Try another category.</p>
+        </div>
+
+      </div><!-- /.grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section id="howItWorks">
+    <div class="container">
+      <div class="section-eyebrow">Simple Process</div>
+      <h2 class="section-title">How Your Donation Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="step-title">Choose a Category</h3>
+          <p class="step-desc">Browse the 10 donation types and pick the one that best matches what you have to give.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="step-title">Fill the Form</h3>
+          <p class="step-desc">Provide details about your donation — what, how much, when, and where you are located.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="step-title">We Confirm</h3>
+          <p class="step-desc">Our team reviews your submission and sends you a confirmation email within 24 hours.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3 class="step-title">Make an Impact</h3>
+          <p class="step-desc">Your donation reaches those who need it most — tracked, verified, and celebrated.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MODAL OVERLAY
+  ============================================================ -->
+  <div id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitleEl">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitleEl">Donate Now</h2>
+          <p class="modal-subtitle">Fill in the details and we'll reach out to arrange collection.</p>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- ===== THANK YOU CARD ===== -->
+        <div id="thankYouCard">
+          <div class="ty-check">
+            <svg viewBox="0 0 52 52" aria-hidden="true">
+              <polyline points="14 26 22 34 38 18" />
+            </svg>
+          </div>
+          <h3 class="ty-title">Thank you for your donation ❤️</h3>
+          <p class="ty-sub">Your generosity will create a real difference. We'll be in touch soon.</p>
+
+          <div class="ty-summary" id="tySummary">
+            <h4>Submission Summary</h4>
+            <!-- Rows injected by JS -->
+          </div>
+
+          <button class="another-btn" onclick="resetModal()">Submit Another Response</button>
+        </div>
+
+        <!-- ===== DONATION FORM ===== -->
+        <!--
+          FormSubmit.co Integration:
+          - action points to your email via formsubmit.co/YOUR@EMAIL.COM
+          - We send via fetch() and show custom thank-you card
+          - Hidden fields control email formatting
+        -->
+        <form
+          id="donationForm"
+          action="https://formsubmit.co/ganesh.sunka2004@gmail.com"
+          method="POST"
+          novalidate
+        >
+          <!-- ===== Hidden FormSubmit Control Fields ===== -->
+
+          <!-- Disable CAPTCHA -->
+          <input type="hidden" name="_captcha" value="false">
+
+          <!-- Email Subject -->
+          <input type="hidden" name="_subject" value="New Donation Request">
+
+          <!-- Use a nice HTML table email template -->
+          <input type="hidden" name="_template" value="table">
+
+          <!-- Redirect URL — left blank; we handle success in JS -->
+          <input type="hidden" name="_next" value="">
+
+          <!-- ===== Visible Fields ===== -->
+          <div class="form-grid">
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="f_name">Full Name <span class="req">*</span></label>
+              <input
+                type="text" id="f_name" name="name"
+                class="form-control" placeholder="e.g. Priya Sharma"
+                autocomplete="name" required
+              />
+              <span class="field-error">Please enter your full name.</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="f_email">Email Address <span class="req">*</span></label>
+              <input
+                type="email" id="f_email" name="email"
+                class="form-control" placeholder="you@example.com"
+                autocomplete="email" required
+              />
+              <span class="field-error">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="f_phone">Phone Number <span class="req">*</span></label>
+              <input
+                type="tel" id="f_phone" name="phone"
+                class="form-control" placeholder="+91 98765 43210"
+                autocomplete="tel" required
+              />
+              <span class="field-error">Please enter a valid phone number.</span>
+            </div>
+
+            <!-- Donation Type -->
+            <div class="form-group">
+              <label for="f_type">Donation Type <span class="req">*</span></label>
+              <select id="f_type" name="donation_type" class="form-control" required>
+                <option value="">— Select type —</option>
+                <option value="Toys Donation">🧸 Toys Donation</option>
+                <option value="Medicine Donation">💊 Medicine Donation</option>
+                <option value="Sanitary Products Donation">🧴 Sanitary Products Donation</option>
+                <option value="Stationery Donation">📚 Stationery Donation</option>
+                <option value="Furniture Donation">🛋️ Furniture Donation</option>
+                <option value="Electronics Donation">💻 Electronics Donation</option>
+                <option value="Volunteer Time">🙌 Volunteer Time</option>
+                <option value="Pet Supplies Donation">🐾 Pet Supplies Donation</option>
+                <option value="Disaster Relief Kits">🆘 Disaster Relief Kits</option>
+                <option value="Skill-Based Donation">🎓 Skill-Based Donation</option>
+              </select>
+              <span class="field-error">Please select a donation type.</span>
+            </div>
+
+            <!-- Quantity -->
+            <div class="form-group">
+              <label for="f_quantity">Quantity / Amount <span class="req">*</span></label>
+              <input
+                type="text" id="f_quantity" name="quantity"
+                class="form-control" placeholder="e.g. 5 items / 10 hours"
+                required
+              />
+              <span class="field-error">Please specify the quantity or amount.</span>
+            </div>
+
+            <!-- Preferred Date -->
+            <div class="form-group">
+              <label for="f_date">Preferred Pickup / Start Date <span class="req">*</span></label>
+              <input
+                type="date" id="f_date" name="date"
+                class="form-control" required
+              />
+              <span class="field-error">Please select a date.</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="f_desc">Item Description <span class="req">*</span></label>
+            <textarea
+              id="f_desc" name="description"
+              class="form-control" rows="3"
+              placeholder="Briefly describe what you are donating, its condition, and any special notes…"
+              required
+            ></textarea>
+            <span class="field-error">Please describe the items you wish to donate.</span>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label for="f_address">Pickup Address <span class="req">*</span></label>
+            <textarea
+              id="f_address" name="address"
+              class="form-control" rows="2"
+              placeholder="Full address including city, state, and PIN code"
+              required
+            ></textarea>
+            <span class="field-error">Please provide a pickup address.</span>
+          </div>
+
+          <!-- Additional Message -->
+          <div class="form-group">
+            <label for="f_message">Additional Message</label>
+            <textarea
+              id="f_message" name="message"
+              class="form-control" rows="2"
+              placeholder="Anything else you'd like to share with our team…"
+            ></textarea>
+          </div>
+
+          <!-- File Upload -->
+          <div class="form-group">
+            <label>Upload Photos (optional)</label>
+            <div class="file-drop" id="fileDrop">
+              <input
+                type="file" id="f_files"
+                accept="image/*,application/pdf"
+                multiple
+                aria-label="Upload photos of donation items"
+              />
+              <span class="file-drop-icon">📎</span>
+              <div class="file-drop-text">
+                <span>Click to browse</span> or drag & drop files here<br />
+                <small>PNG, JPG, PDF — up to 5 MB each</small>
+              </div>
+            </div>
+            <div id="filePreview"></div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="spinner" id="submitSpinner" aria-hidden="true"></span>
+            <span class="btn-label">Submit Donation ❤️</span>
+          </button>
+
+        </form>
+      </div><!-- /.modal-body -->
+    </div><!-- /.modal-box -->
+  </div><!-- /#modalOverlay -->
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">❤ United to Help</div>
+      <p class="footer-text">
+        Making generosity simple since 2020 · Built with love for every community.<br />
+        Contact us at <a href="mailto:unitedtohelp@example.com" style="color:var(--clr-primary);">unitedtohelp@example.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* ============================================================
+       DARK MODE
+    ============================================================ */
+    (function initTheme() {
+      const saved = localStorage.getItem('uth-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+      updateDarkLabel(saved);
+    })();
+
+    function updateDarkLabel(theme) {
+      const label = document.getElementById('darkLabel');
+      if (label) label.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    document.getElementById('darkToggle').addEventListener('click', function () {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', current);
+      localStorage.setItem('uth-theme', current);
+      updateDarkLabel(current);
+      showToast('info', current === 'dark' ? '🌙 Dark mode on' : '☀️ Light mode on');
+    });
+
+    /* ============================================================
+       ANIMATED COUNTERS (hero stats)
+    ============================================================ */
+    function animateCounter(el, target, duration = 1800) {
+      let start = 0;
+      const step = timestamp => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(ease * target).toLocaleString() + (target >= 1000 ? '+' : '');
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    window.addEventListener('load', () => {
+      animateCounter(document.getElementById('statDonations'),  4820);
+      animateCounter(document.getElementById('statFamilies'),   1230);
+      animateCounter(document.getElementById('statVolunteers'),  640);
+    });
+
+    /* ============================================================
+       FILTER BAR
+    ============================================================ */
+    const filterBtns  = document.querySelectorAll('.filter-btn');
+    const cards       = document.querySelectorAll('.donation-card');
+    const emptyState  = document.getElementById('emptyState');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        let visible = 0;
+
+        cards.forEach(card => {
+          const cat = card.dataset.category;
+          const show = filter === 'all' || cat === filter;
+          if (show) {
+            card.style.display = '';
+            card.style.opacity = '';
+            card.style.transform = '';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        emptyState.style.display = visible === 0 ? 'block' : 'none';
+      });
+    });
+
+    /* ============================================================
+       SCROLL-TO-TOP
+    ============================================================ */
+    const scrollTopBtn = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       TOAST NOTIFICATIONS
+    ============================================================ */
+    const toastContainer = document.getElementById('toastContainer');
+
+    /**
+     * @param {'success'|'error'|'info'} type
+     * @param {string} message
+     * @param {number} [duration=4000]
+     */
+    function showToast(type, message, duration = 4000) {
+      const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.setAttribute('role', 'alert');
+      toast.innerHTML = `
+        <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
+        <span class="toast-body">${message}</span>
+      `;
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('hide');
+        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+      }, duration);
+    }
+
+    /* ============================================================
+       MODAL — OPEN / CLOSE
+    ============================================================ */
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitleEl = document.getElementById('modalTitleEl');
+    const donationForm = document.getElementById('donationForm');
+    const thankYouCard = document.getElementById('thankYouCard');
+    const typeSelect   = document.getElementById('f_type');
+
+    /**
+     * Open modal and pre-select donation type
+     * @param {string} donationType
+     */
+    function openModal(donationType) {
+      // Reset to form view
+      thankYouCard.style.display  = 'none';
+      donationForm.style.display  = '';
+
+      // Set title
+      modalTitleEl.textContent = donationType ? `Donate: ${donationType}` : 'Donate Now';
+
+      // Pre-select type in dropdown
+      if (donationType && typeSelect) {
+        const opt = Array.from(typeSelect.options).find(o => o.value === donationType);
+        if (opt) typeSelect.value = donationType;
+      }
+
+      // Set minimum date to today
+      const dateInput = document.getElementById('f_date');
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      // Focus first field
+      setTimeout(() => {
+        const firstField = document.getElementById('f_name');
+        if (firstField) firstField.focus();
+      }, 300);
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close on overlay click (outside modal box)
+    modalOverlay.addEventListener('click', function (e) {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+    });
+
+    /* ============================================================
+       FILE UPLOAD & PREVIEW
+    ============================================================ */
+    const fileInput   = document.getElementById('f_files');
+    const filePreview = document.getElementById('filePreview');
+    const fileDrop    = document.getElementById('fileDrop');
+    let uploadedFiles = [];
+
+    // Drag-over visual feedback
+    fileDrop.addEventListener('dragover', e => { e.preventDefault(); fileDrop.classList.add('dragover'); });
+    fileDrop.addEventListener('dragleave', () => fileDrop.classList.remove('dragover'));
+    fileDrop.addEventListener('drop', e => {
+      e.preventDefault();
+      fileDrop.classList.remove('dragover');
+      handleFiles(Array.from(e.dataTransfer.files));
+    });
+
+    fileInput.addEventListener('change', function () {
+      handleFiles(Array.from(this.files));
+      this.value = ''; // allow re-selecting same file
+    });
+
+    function handleFiles(files) {
+      const allowed = files.filter(f => f.size <= 5 * 1024 * 1024);
+      const rejected = files.length - allowed.length;
+      if (rejected > 0) showToast('error', `${rejected} file(s) exceed 5 MB and were skipped.`);
+
+      allowed.forEach(file => {
+        if (uploadedFiles.some(f => f.name === file.name && f.size === file.size)) return;
+        uploadedFiles.push(file);
+        renderFilePreview(file);
+      });
+    }
+
+    function renderFilePreview(file) {
+      const item = document.createElement('div');
+      item.className = 'preview-item';
+      item.dataset.fileName = file.name;
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          item.innerHTML = `
+            <img src="${e.target.result}" alt="${file.name}" />
+            <button class="remove-file" aria-label="Remove ${file.name}">✕</button>
+          `;
+          item.querySelector('.remove-file').addEventListener('click', () => removeFile(file.name, item));
+        };
+        reader.readAsDataURL(file);
+      } else {
+        item.innerHTML = `
+          <div class="file-placeholder">📄</div>
+          <button class="remove-file" aria-label="Remove ${file.name}">✕</button>
+        `;
+        item.querySelector('.remove-file').addEventListener('click', () => removeFile(file.name, item));
+      }
+
+      filePreview.appendChild(item);
+    }
+
+    function removeFile(name, el) {
+      uploadedFiles = uploadedFiles.filter(f => f.name !== name);
+      el.remove();
+    }
+
+    /* ============================================================
+       FORM VALIDATION
+    ============================================================ */
+    const requiredFields = ['f_name', 'f_email', 'f_phone', 'f_type', 'f_quantity', 'f_date', 'f_desc', 'f_address'];
+
+    function validateField(input) {
+      let valid = true;
+
+      if (input.hasAttribute('required') && !input.value.trim()) {
+        valid = false;
+      }
+
+      if (input.type === 'email' && input.value.trim()) {
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRe.test(input.value.trim())) valid = false;
+      }
+
+      if (input.type === 'tel' && input.value.trim()) {
+        const phoneRe = /^[+\d\s\-().]{7,20}$/;
+        if (!phoneRe.test(input.value.trim())) valid = false;
+      }
+
+      if (valid) {
+        input.classList.remove('error');
+      } else {
+        input.classList.add('error');
+      }
+      return valid;
+    }
+
+    // Validate on blur
+    requiredFields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('blur', () => validateField(el));
+        el.addEventListener('input', () => {
+          if (el.classList.contains('error')) validateField(el);
+        });
+      }
+    });
+
+    function validateAll() {
+      let allValid = true;
+      requiredFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !validateField(el)) allValid = false;
+      });
+      return allValid;
+    }
+
+    /* ============================================================
+       SHOW THANK-YOU CARD
+    ============================================================ */
+    function showThankYouCard(formData) {
+      donationForm.style.display = 'none';
+      thankYouCard.style.display = 'block';
+
+      const tySummary = document.getElementById('tySummary');
+      const rows = [
+        ['Name',          formData.get('name')],
+        ['Email',         formData.get('email')],
+        ['Phone',         formData.get('phone')],
+        ['Donation Type', formData.get('donation_type')],
+        ['Quantity',      formData.get('quantity')],
+        ['Date',          formData.get('date')],
+        ['Description',   formData.get('description')],
+        ['Address',       formData.get('address')],
+      ];
+
+      const message = formData.get('message');
+      if (message && message.trim()) rows.push(['Message', message]);
+
+      tySummary.innerHTML = '<h4>Submission Summary</h4>' +
+        rows.map(([k, v]) => v && v.trim()
+          ? `<div class="ty-row"><span class="ty-key">${k}</span><span class="ty-val">${escHtml(v.trim())}</span></div>`
+          : ''
+        ).join('');
+
+      // Scroll inside modal to top
+      const modalBody = tySummary.closest('.modal-body');
+      if (modalBody) modalBody.scrollTop = 0;
+    }
+
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    /* ============================================================
+       RESET MODAL (submit another)
+    ============================================================ */
+    function resetModal() {
+      thankYouCard.style.display = 'none';
+      donationForm.style.display = '';
+      donationForm.reset();
+      uploadedFiles = [];
+      filePreview.innerHTML = '';
+      document.querySelectorAll('.form-control.error').forEach(el => el.classList.remove('error'));
+      modalTitleEl.textContent = 'Donate Now';
+
+      // Reset submit button
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = false;
+      btn.classList.remove('loading');
+
+      // Scroll modal body to top
+      const mb = donationForm.closest('.modal-body');
+      if (mb) mb.scrollTop = 0;
+    }
+
+    /* ============================================================
+       FORM SUBMISSION via fetch() → FormSubmit.co
+    ============================================================ */
+    donationForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      // 1. Validate
+      if (!validateAll()) {
+        showToast('error', 'Please fill in all required fields correctly.');
+        // Scroll to first error
+        const firstError = donationForm.querySelector('.form-control.error');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // 2. Build FormData
+      const formData = new FormData(this);
+
+      // Attach uploaded files (if any)
+      uploadedFiles.forEach((file, i) => {
+        formData.append(`attachment_${i + 1}`, file, file.name);
+      });
+
+      // Capture snapshot before submit
+      const snapshot = new FormData(this); // used for thank-you card
+
+      // 3. Update UI — loading state
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+
+      // Animate top progress bar
+      const progress = document.getElementById('topProgress');
+      progress.style.width = '30%';
+      setTimeout(() => { progress.style.width = '70%'; }, 400);
+
+      try {
+        // 4. Send to FormSubmit.co
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        progress.style.width = '100%';
+        setTimeout(() => { progress.style.width = '0%'; }, 700);
+
+        if (response.ok) {
+          // 5a. Success
+          showThankYouCard(snapshot);
+          showToast('success', '🎉 Donation submitted successfully!', 5000);
+        } else {
+          // 5b. Server error
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.message || `Server returned ${response.status}`);
+        }
+
+      } catch (err) {
+        // 5c. Network / other error
+        progress.style.width = '0%';
+        console.error('Form submission error:', err);
+        showToast('error', `Submission failed: ${err.message || 'Please try again.'}`, 6000);
+
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+      }
+    });
+
+    /* ============================================================
+       SMOOTH CARD ANIMATION ON SCROLL (Intersection Observer)
+    ============================================================ */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0) scale(1)';
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.donation-card, .step-card').forEach(card => {
+        // Pre-hide for scroll reveal
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(28px) scale(0.97)';
+        card.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+        io.observe(card);
+      });
+    }
+
+    /* ============================================================
+       INITIAL SETUP
+    ============================================================ */
+    // Set min date on date input
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('f_date');
+      if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+    });
+
+  </script>
+
+</body>
+</html>
